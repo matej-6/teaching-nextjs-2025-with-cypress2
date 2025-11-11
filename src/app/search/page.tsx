@@ -23,8 +23,8 @@ export default function Home({
         <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
             <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
                 <div>
-                    <p>Songs</p>
-                    <ul>
+                    <p data-cy="songsSection">Songs</p>
+                    <ul data-cy="songsList">
                         {songs?.map((song) => (
                             <li key={song.id}>
                                 {song.name} - {song.album_name} - {song.author_name}
@@ -33,8 +33,8 @@ export default function Home({
                     </ul>
                 </div>
                 <div>
-                    <p>Albums</p>
-                    <ul>
+                    <p data-cy="albumsSection">Albums</p>
+                    <ul data-cy="albumsList">
                         {albums?.map((album) => (
                             <li key={album.id}>
                                 {album.name} - {album.author_name}
@@ -43,8 +43,8 @@ export default function Home({
                     </ul>
                 </div>
                 <div>
-                    <p>Authors</p>
-                    <ul>
+                    <p data-cy="authorsSection">Authors</p>
+                    <ul data-cy="authorsList">
                         {authors?.map((author) => (
                             <li key={author.id}>{author.name}</li>
                         ))}

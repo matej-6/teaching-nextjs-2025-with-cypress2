@@ -7,15 +7,20 @@ import { useApi } from "@/lib/utils/useApi";
 type Albums = Awaited<ReturnType<typeof GET>>;
 
 export default function Home() {
-    const { data: albums, isLoading } = useApi<Albums>("/api/albums");
+    const { data: albums, error, isLoading } = useApi<Albums>("/api/albums");
 
     return (
         <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
             <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
                 <p className="text-4xl font-bold">Spotify</p>
-                {isLoading && <p>Loading...</p>}
+                {isLoading && <p data-cy="loading-state">Loading...</p>}
+                {error && (
+                    <p data-cy="error-message" className="text-red-500 font-bold">
+                        Vyskytla sa chyba {error.message}
+                    </p>
+                )}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div data-cy="albumList" className="grid grid-cols-2 gap-4">
                     {albums?.map((album) => (
                         <div key={album.id} className="card w-64 bg-base-100 shadow-sm">
                             <div className="card-body">
